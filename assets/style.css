@@ -1,11 +1,22 @@
+:root{
+        --bg-main:#10091D;
+        --text-main:#f2f2f5;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        --corner-border-width: 3px;
+        --corner-color:red;
+}
 
 body {
         margin: 0;
-        background: #0b0b0d;          /* fond presque noir, comme sur la capture */
-        color: #e8e8e8;
-        font-family: system-ui, sans-serif;
-        min-height: 200vh;            /* juste pour tester le scroll */
+        background: #331E67;
+        background: linear-gradient(90deg, #3b2473 0%, #280e56 50%, #1c073f 100%);
+        color: var(--text-main);
         }
+
+a{
+        text-decoration: none;
+        color: inherit;
+}
 
 #ciel {
         position: fixed;
@@ -22,17 +33,204 @@ body {
         padding: 100px 20px;
 }
 
-.profil-container{
-        margin-top: 50px;
-        display:flex;
-        display: ;
+.profil-container {
+        display: grid;
+        grid-template-columns: auto 1fr;   /* col 1 = largeur de la photo, col 2 = tout le reste */
+        grid-template-areas:
+        "photo  info"
+        "desc   desc"
+        "liens  liens";
+        column-gap: 24px;                  /* espace entre photo et infos */
+        row-gap: 28px;                     /* espace entre les lignes */
+        align-items: center;               /* centre verticalement la photo et les infos */
+        max-width: 720px;                  /* évite que tout s'étale sur un grand écran */
 }
+.profil-picture        { grid-area: photo; }
+.personnal-info        { grid-area: info; }
+.personnal-description { grid-area: desc; }
+.link-div              { grid-area: liens; }
+
 
 .profil-picture>img{
-        max-height:40px ;
+        max-height:100px;
+        max-width: 100px;
+        object-fit: cover;
+        border-radius: 2vh;
+        display: block;
 }
 
-.link-div{
-        justify-content: center;
-        align-items: center;
+.personnal-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
 }
+
+.personnal-info h1,
+.personnal-info p {
+        margin: 0;
+}
+
+.profil-social-media {
+        opacity: 0.7;
+        color: inherit;
+        text-decoration: none;
+}
+
+.profil-supplement {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        opacity: 0.7;
+}
+
+.personnal-description p {
+        margin: 0;
+        line-height: 1.7;
+        opacity: 0.8;
+}
+
+.link-div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+}
+
+.link-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        color: inherit;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: background 0.2s;
+}
+
+.link-card:hover {
+        background: rgba(255, 255, 255, 0.12);
+}
+
+
+
+
+
+.card-title {
+        
+    position: relative;        /* sert de repère aux 4 coins */
+    display: inline-block;     /* la largeur s'adapte au texte au lieu de prendre toute la ligne */
+    margin: 10px 0 16px 0;
+    padding: 6px 12px;         /* espace entre le texte et les coins */
+    font-size: 1.1rem;
+    font-weight: 500;
+    background: rgba(246, 243, 243, 0.05);  /* fond gris très léger */
+    border-radius: 5px;
+    margin-top: 24px;
+}
+
+/* ===== Ce qui est commun aux 4 coins ===== */
+.corner-top-left,
+.corner-top-right,
+.corner-bottom-left,
+.corner-bottom-right {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: rgba(255, 255, 255, 0.8);
+    border-style: solid;
+    border-width: 0;           /* toutes les bordures à 0 au départ… */
+}
+
+/* ===== …puis on active seulement 2 bordures par coin ===== */
+.corner-top-left {
+    top: 0;
+    left: 0;
+    border-top-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner-top-right {
+    top: 0;
+    right: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.corner-bottom-left {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner-bottom-right {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+}
+
+
+
+
+
+.skills {
+    color: var(--text-main);
+    padding: 0px;
+}
+
+
+/* Une ligne = 2 colonnes : la catégorie à gauche, les compétences à droite */
+.skill-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    column-gap: 20px;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.453);
+}
+
+.skill-row:last-child {
+    border-bottom: none;
+}
+
+.skill-category {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;           /* espace horizontal réduit entre les compétences */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;          /* texte un peu plus petit, comme sur le modèle */
+    font-weight: 500;
+    white-space: nowrap;      /* un nom n'est jamais coupé en deux */
+}
+
+.skill-item img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Inverse les couleurs des logos noirs, sinon ils sont invisibles sur fond sombre */
+.icon-invert {
+    filter: invert(1);
+}
+
