@@ -93,7 +93,7 @@ a{
 .link-div {
         display: flex;
         flex-wrap: wrap;
-        gap: 30px;
+        justify-content: space-evenly;
 }
 
 .link-card {
@@ -114,6 +114,10 @@ a{
         background: rgba(255, 255, 255, 0.12);
 }
 
+.text-strong{
+        font-weight: 800;
+        color: red;
+}
 
 
 

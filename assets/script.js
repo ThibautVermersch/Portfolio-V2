@@ -65,7 +65,7 @@
       // La traînée : un dégradé du blanc (tête) vers le transparent (queue)
       const degrade = ctx.createLinearGradient(e.x, e.y, queueX, queueY);
       degrade.addColorStop(0, `rgba(255, 255, 255, ${opacite})`);
-      degrade.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      degrade.addColorStop(1, 'rgba(243, 12, 12, 0)');
 
       ctx.strokeStyle = degrade;
       ctx.lineWidth = 1.2;
