@@ -123,7 +123,7 @@ a {
 
 .text-strong {
   font-weight: 800;
-  color: red;
+  color: rgba(196, 181, 253, 1);
 }
 
 .card-title {
@@ -574,4 +574,218 @@ a {
     grid-template-columns: 1fr;
     padding: 20px;
   }
+}
+
+/* ===================================================
+   CERTIFICATIONS & FORMATIONS
+   =================================================== */
+
+/* Cache toute la section tant qu'elle ne contient aucune carte */
+.certif-container:not(:has(.certif-card)) {
+  display: none;
+}
+
+.certif-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.certif-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.3s;
+}
+
+.certif-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.certif-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0; /* le logo garde sa taille */
+}
+
+.certif-logo--icon {
+  color: rgba(167, 139, 250, 0.9); /* violet assorti au site */
+}
+
+.certif-info {
+  flex: 1; /* prend la place restante, pousse le bouton à droite */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.certif-type {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+
+.certif-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.certif-issuer {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+/* ===================================================
+   À PROPOS DE MOI
+   =================================================== */
+
+.about-me-card {
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.about-me-title {
+  margin: 0 0 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+
+.passion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.passion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.passion-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.passion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(167, 139, 250, 0.15);
+  color: rgba(196, 181, 253, 1);
+}
+
+.passion-name {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.passion-detail,
+.passion-fav {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.passion-fav {
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* Espace entre la carte Parcours et la carte Passions */
+.about-me-card + .about-me-card {
+  margin-top: 16px;
+}
+
+/* ===== La frise ===== */
+.timeline {
+  position: relative; /* repère pour la ligne verticale */
+  list-style: none; /* enlève les numéros 1. 2. */
+  margin: 0;
+  padding: 0 0 0 32px; /* place à gauche pour la ligne et les points */
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* La ligne verticale */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 2px;
+  background: rgba(167, 139, 250, 0.25);
+}
+
+/* ===== Une étape ===== */
+.timeline-item {
+  position: relative; /* repère pour son point */
+}
+
+/* Le point devant chaque étape */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -32px; /* recule dans la marge de gauche, sur la ligne */
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(167, 139, 250, 1);
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.2); /* halo autour du point */
+}
+
+.timeline-date {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(196, 181, 253, 1);
+}
+
+.timeline-title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.timeline-place {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.timeline-description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.75;
 }
