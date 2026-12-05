@@ -28,7 +28,7 @@ a {
 }
 
 .home-container {
-  max-width: 660px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 100px 20px;
 }
@@ -234,4 +234,344 @@ a {
 /* Inverse les couleurs des logos noirs, sinon ils sont invisibles sur fond sombre */
 .icon-invert {
   filter: invert(1);
+}
+
+/* ===== Le footer : séparé du reste par une ligne ===== */
+.footer {
+  margin-top: 64px;
+  padding: 48px 16px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ===== Le bloc de la citation ===== */
+.footer-content {
+  position: relative; /* repère pour les coins (::before / ::after) */
+  max-width: 560px;
+  margin: 0 auto; /* centre le bloc horizontalement */
+  padding: 32px 36px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== Les coins en équerre, faits avec des pseudo-éléments ===== */
+.footer-content::before,
+.footer-content::after {
+  content: ""; /* obligatoire, sinon le pseudo-élément n'existe pas */
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgba(255, 255, 255, 0.6);
+  transition:
+    width 0.3s,
+    height 0.3s;
+}
+
+.footer-content::before {
+  /* coin haut-gauche */
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.footer-content::after {
+  /* coin bas-droit */
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Au survol, les coins s'allongent */
+.footer-content:hover::before,
+.footer-content:hover::after {
+  width: 32px;
+  height: 32px;
+}
+
+/* ===== La citation ===== */
+.footer-quote {
+  margin: 0 0 24px;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Le gros guillemet décoratif au-dessus */
+.footer-quote::before {
+  content: "“";
+  display: block;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  color: rgba(167, 139, 250, 0.6); /* violet clair, assorti au fond */
+  margin-bottom: 8px;
+}
+
+/* ===== L'artiste : majuscules espacées, comme tes labels ===== */
+.footer-artiste {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+/* Les petits traits de chaque côté du nom */
+.footer-artiste::before,
+.footer-artiste::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: currentColor; /* prend la couleur du texte */
+  opacity: 0.4;
+  vertical-align: middle;
+}
+.footer-artiste::before {
+  margin-right: 12px;
+}
+.footer-artiste::after {
+  margin-left: 12px;
+}
+
+/* ===== La source (le titre) ===== */
+.footer-source {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.55;
+}
+/* ===== La carte : grille de 2 colonnes ===== */
+.project-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* colonne image un peu plus large */
+  gap: 32px;
+  align-items: stretch; /* les 2 colonnes ont la même hauteur */
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.3s;
+  margin-bottom: 10px;
+}
+
+.project-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== La vitrine (panneau derrière l'image) ===== */
+.project-window {
+  display: flex;
+  align-items: center; /* centre l'image verticalement… */
+  justify-content: center; /* …et horizontalement */
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden; /* coupe ce qui dépasse */
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(167, 139, 250, 0.3),
+      transparent 60%
+    ),
+    rgba(0, 0, 0, 0.25);
+}
+
+/* ===== L'image ===== */
+.project-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5) /* grosse ombre : l'image "flotte" */,
+    0 0 0 1px rgba(255, 255, 255, 0.1) /* fin contour clair */;
+  transform: perspective(1000px) rotateY(-8deg); /* légère inclinaison 3D */
+  transition: transform 0.4s;
+}
+
+/* Au survol de la carte, l'image se redresse */
+.project-card:hover .project-window img {
+  transform: perspective(1000px) rotateY(0deg) scale(1.03);
+}
+
+/* ===== Colonne de droite ===== */
+.project-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-type {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+
+.project-status {
+  padding: 2px 10px;
+  border: 1px solid rgba(40, 200, 64, 0.4);
+  border-radius: 999px; /* forme de pilule */
+  background: rgba(40, 200, 64, 0.1);
+  color: #4ade80;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Titre à gauche, bouton à droite */
+.project-header {
+  display: flex;
+  justify-content: space-between; /* pousse les 2 éléments aux extrémités */
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.project-name {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.project-link {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0; /* le bouton ne rétrécit pas */
+}
+
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.project-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.project-description {
+  margin: 0;
+  line-height: 1.7;
+  opacity: 0.75;
+}
+
+/* ===== Liste des fonctionnalités ===== */
+.project-features {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0.75;
+}
+
+.project-features li::marker {
+  color: rgba(255, 255, 255, 0.4); /* puces plus discrètes que le texte */
+}
+
+/* ===== Badges des technos ===== */
+.project-badges {
+  list-style: none; /* enlève les puces */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-badge {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== Lien "Voir tous mes projets" ===== */
+.project-footer {
+  margin-top: 20px;
+}
+
+.project-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.project-footer a:hover {
+  opacity: 1;
+}
+
+.arrow-icon {
+  transition: transform 0.2s;
+}
+
+.project-footer a:hover .arrow-icon {
+  transform: translate(3px, -3px); /* la flèche part en diagonale */
+}
+
+/* ===== Espacement entre les cartes ===== */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== Variante du statut : "En cours" en orange ===== */
+.project-status--en-cours {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+}
+
+/* Une carte sur deux : image à droite */
+.project-card:nth-child(even) {
+  grid-template-columns: 1fr 1.2fr;
+}
+.project-card:nth-child(even) .project-window {
+  order: 2; /* l'image passe après les détails */
+}
+
+/* Sur mobile, on annule l'alternance */
+@media (max-width: 700px) {
+  .project-card:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+  .project-card:nth-child(even) .project-window {
+    order: 0;
+  }
+}
+
+/* ===== Mobile : une seule colonne ===== */
+@media (max-width: 700px) {
+  .project-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
 }
