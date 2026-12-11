@@ -1,3 +1,65 @@
+// -------------MODE DARK ---------------
+const themeToggle = document.querySelector(".theme-toggle");
+
+const themes = ["violet", "noir", "bleu", "clair"];
+const themeLabels = {
+  violet: "Violet",
+  noir: "Noir",
+  bleu: "Bleu nuit",
+  clair: "Clair",
+};
+let currentIndex = 0;
+
+themeToggle.addEventListener("click", () => {
+  const switchTheme = () => {
+    currentIndex = (currentIndex + 1) % themes.length;
+    const current = themes[currentIndex];
+    const next = themes[(currentIndex + 1) % themes.length];
+
+    document.body.dataset.theme = current;
+    themeToggle.setAttribute(
+      "aria-label",
+      `Thème actuel : ${themeLabels[current]}. Passer au thème ${themeLabels[next]}`,
+    );
+  };
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!document.startViewTransition || reduceMotion) {
+    switchTheme();
+    return;
+  }
+
+  const rect = themeToggle.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+
+  const transition = document.startViewTransition(switchTheme);
+
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration: 600,
+        easing: "ease-in-out",
+        pseudoElement: "::view-transition-new(root)",
+      },
+    );
+  });
+});
+
+// ----------- FOND ETOILES --------------
 {
   // ---------- 1. Préparer le canvas ----------
   const canvas = document.getElementById("ciel");
@@ -47,7 +109,7 @@
   }
 
   // ---------- 4. Dessiner une étoile ----------
-  function dessinerEtoile(e) {
+  function dessinerEtoile(e, couleur) {
     // Progression de 0 (naissance) à 1 (mort).
     // sin(π × t) monte de 0 à 1 puis redescend à 0 : apparition puis disparition en douceur.
     const t = e.age / e.duree;
@@ -62,10 +124,10 @@
     const queueX = e.x - dx * e.longueur;
     const queueY = e.y - dy * e.longueur;
 
-    // La traînée : un dégradé du blanc (tête) vers le transparent (queue)
+    // La traînée : un dégradé de la couleur du thème (tête) vers le transparent (queue)
     const degrade = ctx.createLinearGradient(e.x, e.y, queueX, queueY);
-    degrade.addColorStop(0, `rgba(255, 255, 255, ${opacite})`);
-    degrade.addColorStop(1, "rgba(243, 12, 12, 0)");
+    degrade.addColorStop(0, `rgba(${couleur}, ${opacite})`);
+    degrade.addColorStop(1, `rgba(${couleur}, 0)`);
 
     ctx.strokeStyle = degrade;
     ctx.lineWidth = 1.2;
@@ -77,7 +139,7 @@
 
     // La tête qui scintille : une petite croix "+"
     const r = 6;
-    ctx.strokeStyle = `rgba(255, 255, 255, ${opacite})`;
+    ctx.strokeStyle = `rgba(${couleur}, ${opacite})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(e.x - r, e.y);
@@ -87,8 +149,8 @@
     ctx.stroke();
 
     // ... avec un point lumineux au centre (shadowBlur = effet de halo)
-    ctx.fillStyle = `rgba(255, 255, 255, ${opacite})`;
-    ctx.shadowColor = "white";
+    ctx.fillStyle = `rgba(${couleur}, ${opacite})`;
+    ctx.shadowColor = `rgb(${couleur})`;
     ctx.shadowBlur = 8;
     ctx.beginPath();
     ctx.arc(e.x, e.y, 1.5, 0, Math.PI * 2);
@@ -108,6 +170,11 @@
 
     // On efface tout, puis on redessine (c'est comme ça qu'on anime un canvas)
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    // Couleur des étoiles du thème actuel, lue dans la variable CSS --star-color
+    const couleur = getComputedStyle(document.body)
+      .getPropertyValue("--star-color")
+      .trim();
 
     // Faire apparaître une nouvelle étoile de temps en temps
     if (
@@ -129,7 +196,7 @@
         etoiles.splice(i, 1); // l'étoile a fini sa vie : on la retire
         continue;
       }
-      dessinerEtoile(e);
+      dessinerEtoile(e, couleur);
     }
 
     requestAnimationFrame(boucle); // demande au navigateur l'image suivante
@@ -143,4 +210,28 @@
   if (!reduireAnimations) {
     requestAnimationFrame(boucle);
   }
+}
+
+// ----------- HORLOGE --------------
+{
+  const horloge = document.getElementById("horloge");
+
+  // Format "HH:MM:SS" à l'heure de Paris, quel que soit le pays du visiteur
+  const formatHeure = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Europe/Paris",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+
+  function mettreAJourHorloge() {
+    const heure = formatHeure.format(new Date());
+    horloge.textContent = heure;
+    horloge.dateTime = heure;
+
+    // On attend pile le début de la seconde suivante
+    setTimeout(mettreAJourHorloge, 1000 - (Date.now() % 1000));
+  }
+
+  mettreAJourHorloge();
 }

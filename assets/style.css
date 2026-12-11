@@ -1,15 +1,65 @@
+/* ===== VARIABLES ===== */
+
 :root {
   --bg-main: #10091d;
   --text-main: #f2f2f5;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   --corner-border-width: 3px;
   --corner-color: red;
+  --bg-body: #331e67;
+  --gradient-start: #3b2473;
+  --gradient-middle: #280e56;
+  --gradient-end: #1c073f;
+  --text-strong: #f6f2eb;
+  --card-title-bg: rgba(246, 243, 243, 0.05);
+  --white-03: rgba(255, 255, 255, 0.03);
+  --white-05: rgba(255, 255, 255, 0.05);
+  --white-06: rgba(255, 255, 255, 0.06);
+  --white-08: rgba(255, 255, 255, 0.08);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-12: rgba(255, 255, 255, 0.12);
+  --white-15: rgba(255, 255, 255, 0.15);
+  --white-20: rgba(255, 255, 255, 0.2);
+  --white-40: rgba(255, 255, 255, 0.4);
+  --white-45: rgba(255, 255, 255, 0.453);
+  --white-60: rgba(255, 255, 255, 0.6);
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-90: rgba(255, 255, 255, 0.9);
+  --black-25: rgba(0, 0, 0, 0.25);
+  --black-50: rgba(0, 0, 0, 0.5);
+  --violet-15: rgba(167, 139, 250, 0.15);
+  --violet-20: rgba(167, 139, 250, 0.2);
+  --violet-25: rgba(167, 139, 250, 0.25);
+  --violet-30: rgba(167, 139, 250, 0.3);
+  --violet-40: rgba(167, 139, 250, 0.4);
+  --violet-60: rgba(167, 139, 250, 0.6);
+  --violet-90: rgba(167, 139, 250, 0.9);
+  --violet: rgba(167, 139, 250, 1);
+  --lavender: rgba(196, 181, 253, 1);
+  --green-10: rgba(40, 200, 64, 0.1);
+  --green-40: rgba(40, 200, 64, 0.4);
+  --green-text: #4ade80;
+  --orange-10: rgba(251, 191, 36, 0.1);
+  --orange-40: rgba(251, 191, 36, 0.4);
+  --orange-text: #fbbf24;
+  --toggle-bg: rgba(0, 0, 0, 0.5);
+  --toggle-border: rgba(255, 255, 255, 0.2);
+  --toggle-border-hover: rgba(255, 255, 255, 0.6);
+  --toggle-color: rgba(255, 255, 255, 0.9);
+  --star-color: 255, 255, 255;
 }
+
+/* ===== BASE ===== */
 
 body {
   margin: 0;
-  background: #331e67;
-  background: linear-gradient(90deg, #3b2473 0%, #280e56 50%, #1c073f 100%);
+  background: var(--bg-body);
+  background: linear-gradient(
+    90deg,
+    var(--gradient-start) 0%,
+    var(--gradient-middle) 50%,
+    var(--gradient-end) 100%
+  );
   color: var(--text-main);
 }
 
@@ -33,29 +83,23 @@ a {
   padding: 100px 20px;
 }
 
+/* ===== PROFIL ===== */
+
 .profil-container {
   display: grid;
-  grid-template-columns: auto 1fr; /* col 1 = largeur de la photo, col 2 = tout le reste */
+  grid-template-columns: auto 1fr;
   grid-template-areas:
     "photo  info"
     "desc   desc"
     "liens  liens";
-  column-gap: 24px; /* espace entre photo et infos */
-  row-gap: 28px; /* espace entre les lignes */
-  align-items: center; /* centre verticalement la photo et les infos */
-  max-width: 720px; /* évite que tout s'étale sur un grand écran */
+  column-gap: 24px;
+  row-gap: 28px;
+  align-items: center;
 }
+
 .profil-picture {
   grid-area: photo;
-}
-.personnal-info {
-  grid-area: info;
-}
-.personnal-description {
-  grid-area: desc;
-}
-.link-div {
-  grid-area: liens;
+  position: relative;
 }
 
 .profil-picture > img {
@@ -67,6 +111,7 @@ a {
 }
 
 .personnal-info {
+  grid-area: info;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -91,13 +136,119 @@ a {
   opacity: 0.7;
 }
 
+.personnal-description {
+  grid-area: desc;
+}
+
 .personnal-description p {
   margin: 0;
   line-height: 1.7;
   opacity: 0.8;
 }
 
+.text-strong {
+  font-weight: 900;
+  color: var(--text-strong);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== THÈMES ===== */
+
+body[data-theme="noir"] {
+  --bg-body: #0b0b10;
+  --gradient-start: #131318;
+  --gradient-middle: #0b0b10;
+  --gradient-end: #050507;
+}
+
+body[data-theme="bleu"] {
+  --bg-body: #0f1b3d;
+  --gradient-start: #1a2a5c;
+  --gradient-middle: #0f1b3d;
+  --gradient-end: #081029;
+  --star-color: 186, 220, 255;
+}
+
+body[data-theme="clair"] {
+  --bg-body: #f3f0fa;
+  --gradient-start: #f7f5fc;
+  --gradient-middle: #efeaf8;
+  --gradient-end: #e6dff5;
+  --text-main: #1c1530;
+  --text-strong: #120d22;
+  --card-title-bg: rgba(28, 21, 48, 0.05);
+  --white-03: rgba(28, 21, 48, 0.03);
+  --white-05: rgba(28, 21, 48, 0.05);
+  --white-06: rgba(28, 21, 48, 0.06);
+  --white-08: rgba(28, 21, 48, 0.08);
+  --white-10: rgba(28, 21, 48, 0.1);
+  --white-12: rgba(28, 21, 48, 0.12);
+  --white-15: rgba(28, 21, 48, 0.15);
+  --white-20: rgba(28, 21, 48, 0.2);
+  --white-40: rgba(28, 21, 48, 0.4);
+  --white-45: rgba(28, 21, 48, 0.45);
+  --white-60: rgba(28, 21, 48, 0.6);
+  --white-80: rgba(28, 21, 48, 0.8);
+  --white-90: rgba(28, 21, 48, 0.9);
+  --black-25: rgba(28, 21, 48, 0.06);
+  --black-50: rgba(28, 21, 48, 0.2);
+  --lavender: #6d28d9;
+  --green-text: #15803d;
+  --orange-text: #b45309;
+  --star-color: 109, 40, 217;
+}
+
+body[data-theme="clair"] .skill-item img[src$="/white"] {
+  filter: invert(1);
+}
+
+body[data-theme="clair"] .icon-invert {
+  filter: none;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--toggle-border);
+  border-radius: 50%;
+  background: var(--toggle-bg);
+  color: var(--toggle-color);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--toggle-border-hover);
+  transform: scale(1.1);
+}
+
+.theme-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ===== LIENS ===== */
+
 .link-div {
+  grid-area: liens;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
@@ -108,9 +259,9 @@ a {
   align-items: center;
   gap: 15px;
   padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--white-15);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--white-05);
   color: inherit;
   text-decoration: none;
   font-size: 0.9rem;
@@ -118,27 +269,23 @@ a {
 }
 
 .link-card:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--white-12);
 }
 
-.text-strong {
-  font-weight: 900;
-  color: #f6f2eb;
-}
+/* ===== TITRES DE SECTION ===== */
 
 .card-title {
-  position: relative; /* sert de repère aux 4 coins */
-  display: inline-block; /* la largeur s'adapte au texte au lieu de prendre toute la ligne */
+  position: relative;
+  display: inline-block;
   margin: 10px 0 16px 0;
-  padding: 6px 12px; /* espace entre le texte et les coins */
+  padding: 6px 12px;
   font-size: 1.1rem;
   font-weight: 500;
-  background: rgba(246, 243, 243, 0.05); /* fond gris très léger */
+  background: var(--card-title-bg);
   border-radius: 5px;
   margin-top: 24px;
 }
 
-/* ===== Ce qui est commun aux 4 coins ===== */
 .corner-top-left,
 .corner-top-right,
 .corner-bottom-left,
@@ -146,12 +293,11 @@ a {
   position: absolute;
   width: 8px;
   height: 8px;
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: var(--white-80);
   border-style: solid;
-  border-width: 0; /* toutes les bordures à 0 au départ… */
+  border-width: 0;
 }
 
-/* ===== …puis on active seulement 2 bordures par coin ===== */
 .corner-top-left {
   top: 0;
   left: 0;
@@ -180,19 +326,20 @@ a {
   border-right-width: 2px;
 }
 
+/* ===== COMPÉTENCES ===== */
+
 .skills {
   color: var(--text-main);
   padding: 0px;
 }
 
-/* Une ligne = 2 colonnes : la catégorie à gauche, les compétences à droite */
 .skill-row {
   display: grid;
   grid-template-columns: 140px 1fr;
   column-gap: 20px;
   align-items: center;
   padding: 24px 0;
-  border-bottom: 1px dotted rgba(255, 255, 255, 0.453);
+  border-bottom: 1px dotted var(--white-45);
 }
 
 .skill-row:last-child {
@@ -211,7 +358,7 @@ a {
 .skill-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 22px; /* espace horizontal réduit entre les compétences */
+  gap: 12px 22px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -221,182 +368,83 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 1rem; /* texte un peu plus petit, comme sur le modèle */
+  font-size: 1rem;
   font-weight: 500;
-  white-space: nowrap; /* un nom n'est jamais coupé en deux */
+  white-space: nowrap;
 }
 
-.skill-item img {
+.skill-item img,
+.skill-item svg {
   width: 20px;
   height: 20px;
 }
 
-/* Inverse les couleurs des logos noirs, sinon ils sont invisibles sur fond sombre */
 .icon-invert {
   filter: invert(1);
 }
 
-/* ===== Le footer : séparé du reste par une ligne ===== */
-.footer {
-  margin-top: 64px;
-  padding: 48px 16px 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+/* ===== PROJETS ===== */
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-/* ===== Le bloc de la citation ===== */
-.footer-content {
-  position: relative; /* repère pour les coins (::before / ::after) */
-  max-width: 560px;
-  margin: 0 auto; /* centre le bloc horizontalement */
-  padding: 32px 36px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-/* ===== Les coins en équerre, faits avec des pseudo-éléments ===== */
-.footer-content::before,
-.footer-content::after {
-  content: ""; /* obligatoire, sinon le pseudo-élément n'existe pas */
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 0 solid rgba(255, 255, 255, 0.6);
-  transition:
-    width 0.3s,
-    height 0.3s;
-}
-
-.footer-content::before {
-  /* coin haut-gauche */
-  top: 0;
-  left: 0;
-  border-top-width: 2px;
-  border-left-width: 2px;
-}
-
-.footer-content::after {
-  /* coin bas-droit */
-  bottom: 0;
-  right: 0;
-  border-bottom-width: 2px;
-  border-right-width: 2px;
-}
-
-/* Au survol, les coins s'allongent */
-.footer-content:hover::before,
-.footer-content:hover::after {
-  width: 32px;
-  height: 32px;
-}
-
-/* ===== La citation ===== */
-.footer-quote {
-  margin: 0 0 24px;
-  font-size: 1.15rem;
-  font-style: italic;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Le gros guillemet décoratif au-dessus */
-.footer-quote::before {
-  content: "“";
-  display: block;
-  font-size: 3.5rem;
-  line-height: 0.8;
-  color: rgba(167, 139, 250, 0.6); /* violet clair, assorti au fond */
-  margin-bottom: 8px;
-}
-
-/* ===== L'artiste : majuscules espacées, comme tes labels ===== */
-.footer-artiste {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-}
-
-/* Les petits traits de chaque côté du nom */
-.footer-artiste::before,
-.footer-artiste::after {
-  content: "";
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  background: currentColor; /* prend la couleur du texte */
-  opacity: 0.4;
-  vertical-align: middle;
-}
-.footer-artiste::before {
-  margin-right: 12px;
-}
-.footer-artiste::after {
-  margin-left: 12px;
-}
-
-/* ===== La source (le titre) ===== */
-.footer-source {
-  margin: 8px 0 0;
-  font-size: 0.85rem;
-  font-style: italic;
-  opacity: 0.55;
-}
-/* ===== La carte : grille de 2 colonnes ===== */
 .project-card {
   display: grid;
-  grid-template-columns: 1.2fr 1fr; /* colonne image un peu plus large */
+  grid-template-columns: 1.2fr 1fr;
   gap: 32px;
-  align-items: stretch; /* les 2 colonnes ont la même hauteur */
+  align-items: stretch;
   padding: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--white-10);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--white-03);
   transition: border-color 0.3s;
   margin-bottom: 10px;
 }
 
 .project-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--white-20);
 }
 
-/* ===== La vitrine (panneau derrière l'image) ===== */
+.project-card:nth-child(even) {
+  grid-template-columns: 1fr 1.2fr;
+}
+
+.project-card:nth-child(even) .project-window {
+  order: 2;
+}
+
 .project-window {
   display: flex;
-  align-items: center; /* centre l'image verticalement… */
-  justify-content: center; /* …et horizontalement */
+  align-items: center;
+  justify-content: center;
   padding: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--white-08);
   border-radius: 14px;
-  overflow: hidden; /* coupe ce qui dépasse */
+  overflow: hidden;
   background:
-    radial-gradient(
-      circle at 30% 20%,
-      rgba(167, 139, 250, 0.3),
-      transparent 60%
-    ),
-    rgba(0, 0, 0, 0.25);
+    radial-gradient(circle at 30% 20%, var(--violet-30), transparent 60%),
+    var(--black-25);
 }
 
-/* ===== L'image ===== */
 .project-window img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 8px;
   box-shadow:
-    0 20px 40px rgba(0, 0, 0, 0.5) /* grosse ombre : l'image "flotte" */,
-    0 0 0 1px rgba(255, 255, 255, 0.1) /* fin contour clair */;
-  transform: perspective(1000px) rotateY(-8deg); /* légère inclinaison 3D */
+    0 20px 40px var(--black-50),
+    0 0 0 1px var(--white-10);
+  transform: perspective(1000px) rotateY(-8deg);
   transition: transform 0.4s;
 }
 
-/* Au survol de la carte, l'image se redresse */
 .project-card:hover .project-window img {
   transform: perspective(1000px) rotateY(0deg) scale(1.03);
 }
 
-/* ===== Colonne de droite ===== */
 .project-detail {
   display: flex;
   flex-direction: column;
@@ -421,20 +469,25 @@ a {
 
 .project-status {
   padding: 2px 10px;
-  border: 1px solid rgba(40, 200, 64, 0.4);
-  border-radius: 999px; /* forme de pilule */
-  background: rgba(40, 200, 64, 0.1);
-  color: #4ade80;
+  border: 1px solid var(--green-40);
+  border-radius: 999px;
+  background: var(--green-10);
+  color: var(--green-text);
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
-/* Titre à gauche, bouton à droite */
+.project-status--en-cours {
+  border-color: var(--orange-40);
+  background: var(--orange-10);
+  color: var(--orange-text);
+}
+
 .project-header {
   display: flex;
-  justify-content: space-between; /* pousse les 2 éléments aux extrémités */
+  justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
 }
@@ -448,7 +501,7 @@ a {
 .project-link {
   display: flex;
   gap: 8px;
-  flex-shrink: 0; /* le bouton ne rétrécit pas */
+  flex-shrink: 0;
 }
 
 .project-btn {
@@ -456,9 +509,9 @@ a {
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--white-15);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--white-05);
   color: inherit;
   text-decoration: none;
   font-weight: 600;
@@ -467,7 +520,7 @@ a {
 }
 
 .project-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--white-12);
 }
 
 .project-description {
@@ -476,7 +529,6 @@ a {
   opacity: 0.75;
 }
 
-/* ===== Liste des fonctionnalités ===== */
 .project-features {
   margin: 0;
   padding-left: 20px;
@@ -487,12 +539,11 @@ a {
 }
 
 .project-features li::marker {
-  color: rgba(255, 255, 255, 0.4); /* puces plus discrètes que le texte */
+  color: var(--white-40);
 }
 
-/* ===== Badges des technos ===== */
 .project-badges {
-  list-style: none; /* enlève les puces */
+  list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
@@ -502,14 +553,13 @@ a {
 
 .tech-badge {
   padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--white-12);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--white-06);
   font-size: 0.85rem;
   font-weight: 600;
 }
 
-/* ===== Lien "Voir tous mes projets" ===== */
 .project-footer {
   margin-top: 20px;
 }
@@ -533,33 +583,14 @@ a {
 }
 
 .project-footer a:hover .arrow-icon {
-  transform: translate(3px, -3px); /* la flèche part en diagonale */
+  transform: translate(3px, -3px);
 }
 
-/* ===== Espacement entre les cartes ===== */
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-/* ===== Variante du statut : "En cours" en orange ===== */
-.project-status--en-cours {
-  border-color: rgba(251, 191, 36, 0.4);
-  background: rgba(251, 191, 36, 0.1);
-  color: #fbbf24;
-}
-
-/* Une carte sur deux : image à droite */
-.project-card:nth-child(even) {
-  grid-template-columns: 1fr 1.2fr;
-}
-.project-card:nth-child(even) .project-window {
-  order: 2; /* l'image passe après les détails */
-}
-
-/* Sur mobile, on annule l'alternance */
 @media (max-width: 700px) {
+  .project-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
   .project-card:nth-child(even) {
     grid-template-columns: 1fr;
   }
@@ -568,19 +599,8 @@ a {
   }
 }
 
-/* ===== Mobile : une seule colonne ===== */
-@media (max-width: 700px) {
-  .project-card {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
-}
+/* ===== CERTIFICATIONS ===== */
 
-/* ===================================================
-   CERTIFICATIONS & FORMATIONS
-   =================================================== */
-
-/* Cache toute la section tant qu'elle ne contient aucune carte */
 .certif-container:not(:has(.certif-card)) {
   display: none;
 }
@@ -596,28 +616,28 @@ a {
   align-items: center;
   gap: 16px;
   padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--white-10);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--white-03);
   transition: border-color 0.3s;
 }
 
 .certif-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--white-20);
 }
 
 .certif-logo {
   width: 40px;
   height: 40px;
-  flex-shrink: 0; /* le logo garde sa taille */
+  flex-shrink: 0;
 }
 
 .certif-logo--icon {
-  color: rgba(167, 139, 250, 0.9); /* violet assorti au site */
+  color: var(--violet-90);
 }
 
 .certif-info {
-  flex: 1; /* prend la place restante, pousse le bouton à droite */
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -643,15 +663,17 @@ a {
   opacity: 0.65;
 }
 
-/* ===================================================
-   À PROPOS DE MOI
-   =================================================== */
+/* ===== À PROPOS DE MOI ===== */
 
 .about-me-card {
   padding: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--white-10);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--white-03);
+}
+
+.about-me-card + .about-me-card {
+  margin-top: 16px;
 }
 
 .about-me-title {
@@ -677,9 +699,9 @@ a {
   align-items: flex-start;
   gap: 14px;
   padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--white-08);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--white-03);
   transition:
     transform 0.2s,
     border-color 0.2s;
@@ -687,7 +709,7 @@ a {
 
 .passion-item:hover {
   transform: translateY(-3px);
-  border-color: rgba(167, 139, 250, 0.4);
+  border-color: var(--violet-40);
 }
 
 .passion-icon {
@@ -698,8 +720,8 @@ a {
   height: 40px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: rgba(167, 139, 250, 0.15);
-  color: rgba(196, 181, 253, 1);
+  background: var(--violet-15);
+  color: var(--lavender);
 }
 
 .passion-name {
@@ -720,23 +742,16 @@ a {
   font-style: italic;
 }
 
-/* Espace entre la carte Parcours et la carte Passions */
-.about-me-card + .about-me-card {
-  margin-top: 16px;
-}
-
-/* ===== La frise ===== */
 .timeline {
-  position: relative; /* repère pour la ligne verticale */
-  list-style: none; /* enlève les numéros 1. 2. */
+  position: relative;
+  list-style: none;
   margin: 0;
-  padding: 0 0 0 32px; /* place à gauche pour la ligne et les points */
+  padding: 0 0 0 32px;
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
 
-/* La ligne verticale */
 .timeline::before {
   content: "";
   position: absolute;
@@ -744,25 +759,23 @@ a {
   bottom: 8px;
   left: 6px;
   width: 2px;
-  background: rgba(167, 139, 250, 0.25);
+  background: var(--violet-25);
 }
 
-/* ===== Une étape ===== */
 .timeline-item {
-  position: relative; /* repère pour son point */
+  position: relative;
 }
 
-/* Le point devant chaque étape */
 .timeline-item::before {
   content: "";
   position: absolute;
   top: 4px;
-  left: -32px; /* recule dans la marge de gauche, sur la ligne */
+  left: -32px;
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: rgba(167, 139, 250, 1);
-  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.2); /* halo autour du point */
+  background: var(--violet);
+  box-shadow: 0 0 0 4px var(--violet-20);
 }
 
 .timeline-date {
@@ -770,7 +783,7 @@ a {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: rgba(196, 181, 253, 1);
+  color: var(--lavender);
 }
 
 .timeline-title {
@@ -788,4 +801,104 @@ a {
   font-size: 0.9rem;
   line-height: 1.6;
   opacity: 0.75;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+  margin-top: 64px;
+  padding: 48px 16px 32px;
+  border-top: 1px solid var(--white-12);
+}
+
+.footer-content {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  text-align: center;
+  background: var(--white-03);
+}
+
+.footer-content::before,
+.footer-content::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--white-60);
+  transition:
+    width 0.3s,
+    height 0.3s;
+}
+
+.footer-content::before {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.footer-content::after {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.footer-content:hover::before,
+.footer-content:hover::after {
+  width: 32px;
+  height: 32px;
+}
+
+.footer-quote {
+  margin: 0 0 24px;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--white-90);
+}
+
+.footer-quote::before {
+  content: "“";
+  display: block;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  color: var(--violet-60);
+  margin-bottom: 8px;
+}
+
+.footer-artiste {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+.footer-artiste::before,
+.footer-artiste::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  vertical-align: middle;
+}
+
+.footer-artiste::before {
+  margin-right: 12px;
+}
+
+.footer-artiste::after {
+  margin-left: 12px;
+}
+
+.footer-source {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.55;
 }
